@@ -1,0 +1,30 @@
+
+name: WinForms Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Build and Test
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-runtime: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore ./tests/Smart.Extensions.WinForms.UnitTests/Smart.Extensions.WinForms.UnitTests.csproj
+
+      - name: Build
+        run: dotnet build ./tests/Smart.Extensions.WinForms.UnitTests/Smart.Extensions.WinForms.UnitTests.csproj --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test ./tests/Smart.Extensions.WinForms.UnitTests/Smart.Extensions.WinForms.UnitTests.csproj --configuration Release --no-build
