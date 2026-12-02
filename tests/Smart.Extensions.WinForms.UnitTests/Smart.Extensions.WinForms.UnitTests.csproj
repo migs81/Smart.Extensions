@@ -9,6 +9,7 @@
 
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
+        <LangVersion>latest</LangVersion>
     </PropertyGroup>
 
     <ItemGroup>
@@ -29,15 +30,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Smart.Extensions.WinForms\Smart.Extensions.WinForms.csproj" />
+      <ProjectReference Include="..\..\src\Smart.Extensions.WinForms\Smart.Extensions.WinForms.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <Reference Include="JetBrains.Annotations">
-        <HintPath>..\..\..\..\..\.nuget\packages\jetbrains.annotations\2025.2.4\lib\netstandard2.0\JetBrains.Annotations.dll</HintPath>
-      </Reference>
-      <Reference Include="System.Windows.Forms">
-        <HintPath>..\..\..\..\..\.nuget\packages\microsoft.windowsdesktop.app.ref\10.0.8\ref\net10.0\System.Windows.Forms.dll</HintPath>
+        <HintPath>..\..\..\..\..\..\.nuget\packages\jetbrains.annotations\2026.2.0\lib\netstandard2.0\JetBrains.Annotations.dll</HintPath>
       </Reference>
     </ItemGroup>
 
