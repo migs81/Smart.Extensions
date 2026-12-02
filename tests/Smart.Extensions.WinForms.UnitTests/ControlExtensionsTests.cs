@@ -1,8 +1,5 @@
-using JetBrains.Annotations;
-
 namespace Smart.Extensions.WinForms.UnitTests;
 
-[TestSubject(typeof(ControlExtensions))]
 public class ControlExtensionsTests
 {
     #region InvokeIfRequired
