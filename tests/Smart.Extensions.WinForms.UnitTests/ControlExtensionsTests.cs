@@ -23,32 +23,38 @@ public class ControlExtensionsTests
     public void InvokeIfRequired_WhenCalledFromAnotherThread_ShouldExecuteActionOnControlThread()
     {
         // arrange
-        Exception? exception = null;
+        var exception = (Exception?)null;
         var executedThreadId = 0;
+        var uiThreadId = 0;
 
         var uiThread = new Thread(() =>
         {
             using var control = new Control();
-            _ = control.Handle;
 
-            var uiThreadId = Environment.CurrentManagedThreadId;
+            uiThreadId = Environment.CurrentManagedThreadId;
+
+            control.CreateControl();
 
             var workerThread = new Thread(() =>
             {
                 try
                 {
-                    control.InvokeIfRequired(() => executedThreadId = Environment.CurrentManagedThreadId);
+                    control.InvokeIfRequired(() =>
+                    {
+                        executedThreadId = Environment.CurrentManagedThreadId;
+                        Application.ExitThread();
+                    });
                 }
                 catch (Exception ex)
                 {
                     exception = ex;
+                    Application.ExitThread();
                 }
             });
 
             workerThread.Start();
-            workerThread.Join();
 
-            Assert.Equal(uiThreadId, executedThreadId);
+            Application.Run();
         });
 
         uiThread.SetApartmentState(ApartmentState.STA);
@@ -59,8 +65,9 @@ public class ControlExtensionsTests
 
         // assert
         Assert.Null(exception);
+        Assert.Equal(uiThreadId, executedThreadId);
     }
-
+    
     [Fact]
     public void InvokeIfRequired_WhenControlIsNull_ShouldThrow()
     {
