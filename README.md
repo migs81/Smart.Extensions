@@ -100,10 +100,12 @@ var text = "Hello World".ToCamelCase();
 ```
 Smart.Extensions/
 ├── src/
-│   ├── Smart.Extensions/              # Core library
+│   ├── Smart.Extensions/                       # Core library
+│   ├── Smart.Extensions.WinForms/              # WinForms library
 ├── tests/                       
-│   └── Smart.Extensions.Tests         # Unit tests
-└── README.md                          # This file
+│   └── Smart.Extensions.UnitTests              # Unit tests
+│   └── Smart.Extensions.WinForms.UnitTests     # WinForms Unit tests
+└── README.md                                   # This file
 ```
 
 ## 📄 License
