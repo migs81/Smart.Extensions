@@ -122,7 +122,7 @@ public static class FileInfoExtensions
         if (fileInfo is null)
             throw new ArgumentNullException(nameof(fileInfo));
 
-        if (fileInfo.Exists)
+        if (!fileInfo.Exists)
             fileInfo.Create();
     }
 
