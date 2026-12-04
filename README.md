@@ -95,15 +95,24 @@ var text = "Hello World".ToCamelCase();
 - `ToCamelCase`
 - `IsAlphaNumeric`
 
+### IO Extensions
+- `FileInfo`
+- `DirectoryInfo`
+
+### WinForms Extensions
+- `Control`
+- 
 ## 📂 Project Structure
 
 ```
 Smart.Extensions/
 ├── src/
 │   ├── Smart.Extensions/                       # Core library
+│   ├── Smart.Extensions.IO/                    # IO library
 │   ├── Smart.Extensions.WinForms/              # WinForms library
 ├── tests/                       
 │   └── Smart.Extensions.UnitTests              # Unit tests
+│   └── Smart.Extensions.IO.UnitTests           # IO Unit tests
 │   └── Smart.Extensions.WinForms.UnitTests     # WinForms Unit tests
 └── README.md                                   # This file
 ```
