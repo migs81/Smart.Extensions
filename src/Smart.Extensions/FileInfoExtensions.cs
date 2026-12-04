@@ -36,7 +36,6 @@ public static class FileInfoExtensions
         return isHiddenAttribute || isUnixHidden;
     }
     
-    
     public static bool IsOlderThan(this FileInfo fileInfo, DateTime dateTime)
     {
         if (fileInfo is null)
@@ -105,7 +104,7 @@ public static class FileInfoExtensions
 
     #region Delete
 
-    public static void DeleteIfNotExists(this FileInfo fileInfo)
+    public static void DeleteIfExists(this FileInfo fileInfo)
     {
         if (fileInfo is null)
             throw new ArgumentNullException(nameof(fileInfo));
