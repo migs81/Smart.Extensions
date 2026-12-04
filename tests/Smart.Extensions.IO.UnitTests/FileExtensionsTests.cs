@@ -643,4 +643,65 @@ public class FileExtensionsTests
     }
     
     #endregion
+
+    #region CreateIfNotExists
+
+    [Fact]
+    public void CreateIfNotExists_WhenFileNotExists_ShouldCreateFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = new FileInfo(Path.Combine(directory.FullName, Path.GetRandomFileName()));
+        
+        try
+        {
+            // act
+            file.CreateIfNotExists();
+            
+            // assert
+            Assert.True(file.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void CreateIfNotExists_WhenFileExists_ShouldDoNothing()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            file.CreateIfNotExists();
+            
+            // assert
+            Assert.True(file.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void CreateIfNotExists_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(file.CreateIfNotExists);
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
 }
