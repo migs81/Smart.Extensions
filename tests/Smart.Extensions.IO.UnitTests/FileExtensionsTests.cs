@@ -480,7 +480,7 @@ public class FileExtensionsTests
             var result = file.GetSize();
             
             // assert
-            Assert.Equal(0, result);
+            Assert.Equal(0L, result);
         }
         finally
         {
@@ -698,6 +698,263 @@ public class FileExtensionsTests
         
         // act
         var result = Record.Exception(file.CreateIfNotExists);
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region CopyToDirectory
+
+    [Fact]
+    public void CopyToDirectory_WhenCalled_ShouldCopyFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        var directory2 = CreateTemporaryDirectory();
+        
+        try
+        {
+            // act
+            var result = file.CopyToDirectory(directory2);
+            
+            // assert
+            Assert.Equal(directory2.FullName, result.Directory?.FullName);
+            Assert.True(file.Exists);
+            Assert.True(result.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void CopyToDirectory_WhenFileInfoIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        var directory = new DirectoryInfo(Directory.GetCurrentDirectory());
+        
+        // act
+        var result = Record.Exception(() => file.CopyToDirectory(directory));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    [Fact]
+    public void CopyToDirectory_WhenDirectoryInfoIsNull_ShouldThrow()
+    {
+        // arrange
+        var file = new FileInfo(Path.Combine(Directory.GetCurrentDirectory(), Path.GetRandomFileName()));
+        DirectoryInfo directory = null!;
+        
+        // act
+        var result = Record.Exception(() => file.CopyToDirectory(directory));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region MoveToDirectory
+
+    [Fact]
+    public void MoveToDirectory_WhenCalled_ShouldMoveFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        var directory2 = CreateTemporaryDirectory();
+        var originalPath = file.FullName;
+        
+        try
+        {
+            // act
+            var result = file.MoveToDirectory(directory2);
+            
+            // assert
+            Assert.Equal(directory2.FullName, result.Directory?.FullName);
+            Assert.False(File.Exists(originalPath)); // original file should not exist anymore
+            Assert.True(result.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void MoveToDirectory_WhenFileInfoIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        var directory = new DirectoryInfo(Directory.GetCurrentDirectory());
+        
+        // act
+        var result = Record.Exception(() => file.MoveToDirectory(directory));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    [Fact]
+    public void MoveToDirectory_WhenDirectoryInfoIsNull_ShouldThrow()
+    {
+        // arrange
+        var file = new FileInfo(Path.Combine(Directory.GetCurrentDirectory(), Path.GetRandomFileName()));
+        DirectoryInfo directory = null!;
+        
+        // act
+        var result = Record.Exception(() => file.MoveToDirectory(directory));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region SetReadOnly
+
+    [Fact]
+    public void SetReadOnly_WhenInputTrue_ShouldSetAttribute()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        const bool input = true;
+        
+        try
+        {
+            // act
+            var result = file.SetReadOnly(input);
+            
+            // assert
+            Assert.True(result.Attributes.HasFlag(FileAttributes.ReadOnly));
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void SetReadOnly_WhenInputFalse_ShouldRemoveAttribute()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        file.Attributes = FileAttributes.ReadOnly;
+        const bool input = false;
+        
+        try
+        {
+            // act
+            var result = file.SetReadOnly(input);
+            
+            // assert
+            Assert.False(result.Attributes.HasFlag(FileAttributes.ReadOnly));
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void SetReadOnly_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.SetReadOnly(true));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region ReadAllText
+
+    [Fact]
+    public void ReadAllText_WhenCalled_ShouldReturnAString()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "a");
+        
+        try
+        {
+            // act
+            var result = file.ReadAllText();
+            
+            // assert
+            Assert.Equal("a", result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void ReadAllText_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(file.ReadAllText);
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region ReadAllBytes
+
+    [Fact]
+    public void ReadAllBytes_WhenCalled_ShouldReturnAString()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "a");
+        
+        try
+        {
+            // act
+            var result = file.ReadAllBytes();
+            
+            // assert
+            Assert.NotEmpty(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void ReadAllBytes_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(file.ReadAllBytes);
             
         // assert
         Assert.IsType<ArgumentNullException>(result);
