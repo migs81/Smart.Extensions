@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using JetBrains.Annotations;
 
 namespace Smart.Extensions.IO.UnitTests;
@@ -926,7 +927,7 @@ public class FileExtensionsTests
     #region ReadAllBytes
 
     [Fact]
-    public void ReadAllBytes_WhenCalled_ShouldReturnAString()
+    public void ReadAllBytes_WhenCalled_ShouldReturnBytes()
     {
         // arrange
         var directory = CreateTemporaryDirectory();
@@ -958,6 +959,183 @@ public class FileExtensionsTests
             
         // assert
         Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region WriteAllText
+
+    [Fact]
+    public void WriteAllText_WhenCalled_ShouldWriteToFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            file.WriteAllText("abc");
+            
+            // assert
+            Assert.True(file.Length > 0);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void WriteAllText_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.WriteAllText("a"));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region WriteAllBytes
+
+    [Fact]
+    public void WriteAllBytes_WhenCalled_ShouldWriteToFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            file.WriteAllBytes(new byte[1]);
+            
+            // assert
+            Assert.True(file.Length > 0);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void WriteAllBytes_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.WriteAllBytes([]));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region AppendAllText
+
+    [Fact]
+    public void AppendAllText_WhenCalled_ShouldAppendToFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "a");
+        
+        try
+        {
+            // act
+            file.AppendAllText("bc");
+            var text = File.ReadAllText(file.FullName);
+            
+            // assert
+            Assert.True(file.Length > 0);
+            Assert.Equal("abc", text);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void AppendAllText_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.AppendAllText("a"));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    #endregion
+    
+    #region Rename
+
+    [Fact]
+    public void Rename_WhenCalled_ShouldRenameFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "a");
+        var originalFilePath = file.FullName;
+        const string newName = "test";
+        
+        try
+        {
+            // act
+            file.Rename(newName);
+            file.Refresh();
+            
+            // assert
+            Assert.Equal(newName, file.Name);
+            Assert.True(file.Exists);
+            Assert.False(File.Exists(originalFilePath));
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void Rename_WhenFileInfoIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.Rename("a"));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
+    [Fact]
+    public void Rename_WhenNewNameIsNull_ShouldThrow()
+    {
+        // arrange
+        var file = new FileInfo(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName()));
+        string newName = null!;
+        
+        // act
+        var result = Record.Exception(() => file.Rename(newName));
+            
+        // assert
+        Assert.IsType<ArgumentException>(result);
     }
 
     #endregion
