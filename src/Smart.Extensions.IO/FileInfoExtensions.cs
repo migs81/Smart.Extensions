@@ -168,19 +168,6 @@ public static class FileInfoExtensions
         return fileInfo;
     }
 
-    public static FileInfo SetHidden(this FileInfo fileInfo, bool isHidden)
-    {
-        if (fileInfo is null)
-            throw new ArgumentNullException(nameof(fileInfo));
-
-        if (isHidden)
-            fileInfo.Attributes |= FileAttributes.Hidden;
-        else
-            fileInfo.Attributes &= ~FileAttributes.Hidden;
-
-        return fileInfo;
-    }
-    
     #endregion
 
     #region Read
