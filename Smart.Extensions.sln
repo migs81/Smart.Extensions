@@ -8,6 +8,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart.Extensions.WinForms",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart.Extensions.WinForms.UnitTests", "tests\Smart.Extensions.WinForms.UnitTests\Smart.Extensions.WinForms.UnitTests.csproj", "{49B92C87-B478-4B40-B91D-3A92907D4F28}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart.Extensions.IO", "src\Smart.Extensions.IO\Smart.Extensions.IO.csproj", "{A966F377-5722-46C8-BD22-3C4F338ACC9C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Smart.Extensions.IO.UnitTests", "tests\Smart.Extensions.IO.UnitTests\Smart.Extensions.IO.UnitTests.csproj", "{17BC2405-D366-479B-9F36-B5E070EE1E1E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +34,13 @@ Global
 		{49B92C87-B478-4B40-B91D-3A92907D4F28}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{49B92C87-B478-4B40-B91D-3A92907D4F28}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{49B92C87-B478-4B40-B91D-3A92907D4F28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A966F377-5722-46C8-BD22-3C4F338ACC9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A966F377-5722-46C8-BD22-3C4F338ACC9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A966F377-5722-46C8-BD22-3C4F338ACC9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A966F377-5722-46C8-BD22-3C4F338ACC9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{17BC2405-D366-479B-9F36-B5E070EE1E1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17BC2405-D366-479B-9F36-B5E070EE1E1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17BC2405-D366-479B-9F36-B5E070EE1E1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17BC2405-D366-479B-9F36-B5E070EE1E1E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

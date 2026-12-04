@@ -1,7 +1,6 @@
-using System.Xml.XPath;
 using JetBrains.Annotations;
 
-namespace Smart.Extensions.UnitTests;
+namespace Smart.Extensions.IO.UnitTests;
 
 [TestSubject(typeof(FileInfoExtensions))]
 public class FileExtensionsTests
@@ -12,7 +11,8 @@ public class FileExtensionsTests
         return Directory.CreateDirectory(path);
     }
 
-    private static FileInfo CreateTemporaryFile(DirectoryInfo directory, string text, FileAttributes attributes = FileAttributes.None)
+    private static FileInfo CreateTemporaryFile(DirectoryInfo directory, string text,
+        FileAttributes attributes = FileAttributes.None)
     {
         // filename
         var filename = $"{Guid.NewGuid()}.txt";

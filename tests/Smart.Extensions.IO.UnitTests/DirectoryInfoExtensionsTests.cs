@@ -1,6 +1,6 @@
 using JetBrains.Annotations;
 
-namespace Smart.Extensions.UnitTests;
+namespace Smart.Extensions.IO.UnitTests;
 
 [TestSubject(typeof(DirectoryInfoExtensions))]
 public class DirectoryInfoExtensionsTests

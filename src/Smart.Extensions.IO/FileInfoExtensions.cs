@@ -1,4 +1,4 @@
-namespace Smart.Extensions;
+namespace Smart.Extensions.IO;
 
 public static class FileInfoExtensions
 {
