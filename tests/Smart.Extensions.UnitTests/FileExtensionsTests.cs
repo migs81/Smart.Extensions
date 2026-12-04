@@ -1,3 +1,4 @@
+using System.Xml.XPath;
 using JetBrains.Annotations;
 
 namespace Smart.Extensions.UnitTests;
@@ -269,6 +270,373 @@ public class FileExtensionsTests
         
         // act
         var result = Record.Exception(() => file.IsOlderThan(DateTime.Now));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region IsNewerThan
+
+    [Fact]
+    public void IsNewerThan_WhenFileIsNewer_ShouldReturnTrue()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "", FileAttributes.Archive);
+        var dateTime = DateTime.Now.AddDays(-1);
+        
+        try
+        {
+            // act
+            var result = file.IsNewerThan(dateTime);
+            
+            // assert
+            Assert.True(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void IsNewerThan_WhenFileIsNotNewer_ShouldReturnFalse()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        var dateTime = DateTime.Now.AddDays(1);
+        
+        try
+        {
+            // act
+            var result = file.IsNewerThan(dateTime);
+            
+            // assert
+            Assert.False(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void IsNewerThan_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.IsNewerThan(DateTime.Now));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+
+    #region HasExtension
+
+    [Fact]
+    public void HasExtension_WhenFileHasExpectedExtension_ShouldReturnTrue()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.HasExtension(".txt");
+            
+            // assert
+            Assert.Equal(".txt", file.Extension);
+            Assert.True(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void HasExtension_WhenFileHasNotExpectedExtension_ShouldReturnTrue()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.HasExtension(".jpg");
+            
+            // assert
+            Assert.Equal(".txt", file.Extension);
+            Assert.False(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void HasExtension_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.HasExtension(".txt"));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region HasAttribute
+
+    [Fact]
+    public void HasAttribute_WhenFileHasExpectedAttribute_ShouldReturnTrue()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.HasAttribute(FileAttributes.Normal);
+            
+            // assert
+            Assert.True(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void HasAttribute_WhenFileHasNotExpectedAttribute_ShouldReturnTrue()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.HasAttribute(FileAttributes.Hidden);
+            
+            // assert
+            Assert.Equal(".txt", file.Extension);
+            Assert.False(result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void HasAttribute_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.HasAttribute(FileAttributes.Normal));
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region GetSize
+
+    [Fact]
+    public void GetSize_WhenCalled_ShouldReturnSize()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.GetSize();
+            
+            // assert
+            Assert.Equal(0, result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void GetSize_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.GetSize());
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region GetAge
+
+    [Fact]
+    public void GetAge_WhenCalled_ShouldReturnAge()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            var result = file.GetAge();
+            
+            // assert
+            Assert.True(result.Ticks > 0);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void GetAge_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(() => file.GetAge());
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region GetFilenameWithoutExtension
+
+    [Fact]
+    public void GetFilenameWithoutExtension_WhenCalled_ShouldReturnFilename()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        var expected = Path.GetFileNameWithoutExtension(file.FullName);
+        
+        try
+        {
+            // act
+            var result = file.GetFilenameWithoutExtension();
+            
+            // assert
+            Assert.Equal(expected, result);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void GetFilenameWithoutExtension_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(file.GetFilenameWithoutExtension);
+            
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+    
+    #endregion
+    
+    #region DeleteIfExists
+
+    [Fact]
+    public void DeleteIfExists_WhenFileExists_ShouldDeleteFile()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = CreateTemporaryFile(directory, "");
+        
+        try
+        {
+            // act
+            file.DeleteIfExists();
+            
+            // assert
+            Assert.False(file.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void DeleteIfExists_WhenFileNotExists_ShouldDoNothing()
+    {
+        // arrange
+        var directory = CreateTemporaryDirectory();
+        var file = new FileInfo(Path.Combine(directory.FullName, Path.GetRandomFileName()));
+        
+        try
+        {
+            // act
+            file.DeleteIfExists();
+            
+            // assert
+            Assert.False(file.Exists);
+        }
+        finally
+        {
+            if (directory.Exists)
+                directory.Delete(true);
+        }
+    }
+    
+    [Fact]
+    public void DeleteIfExists_WhenInputIsNull_ShouldThrow()
+    {
+        // arrange
+        FileInfo file = null!;
+        
+        // act
+        var result = Record.Exception(file.DeleteIfExists);
             
         // assert
         Assert.IsType<ArgumentNullException>(result);
