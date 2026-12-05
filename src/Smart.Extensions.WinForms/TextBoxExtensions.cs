@@ -64,7 +64,7 @@ public static class TextBoxExtensions
     /// <param name="textBox">The text box to append the text to.</param>
     /// <param name="text">The text to append.</param>
     /// <exception cref="ArgumentNullException"><paramref name="textBox"/> or <paramref name="text"/> is <see langword="null"/>.</exception>
-    public static void AppendLine(this TextBox textBox, string text)
+    public static void AppendLine(this TextBox textBox, string text = "")
     {
         if (textBox is null)
             throw new ArgumentNullException(nameof(textBox));
