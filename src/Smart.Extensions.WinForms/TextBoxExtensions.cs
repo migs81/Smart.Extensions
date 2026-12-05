@@ -2,6 +2,8 @@ namespace Smart.Extensions.WinForms;
 
 public static class TextBoxExtensions
 {
+    #region Is
+
     /// <summary>
     /// Determines whether the text box contains no text.
     /// </summary>
@@ -30,6 +32,10 @@ public static class TextBoxExtensions
         return string.IsNullOrWhiteSpace(textBox.Text);
     }
 
+    #endregion
+
+    #region ScrollToEnd
+
     /// <summary>
     /// Scrolls the text box to the end of its text.
     /// </summary>
@@ -47,7 +53,11 @@ public static class TextBoxExtensions
         
         return textBox;
     }
-    
+
+    #endregion
+
+    #region AppendLine
+
     /// <summary>
     /// Appends the specified text followed by a line terminator to the text box.
     /// </summary>
@@ -64,4 +74,6 @@ public static class TextBoxExtensions
 
         textBox.AppendText($"{text}{Environment.NewLine}");
     }
+
+    #endregion
 }
