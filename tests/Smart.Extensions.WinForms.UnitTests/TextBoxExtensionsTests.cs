@@ -151,5 +151,19 @@ public class TextBoxExtensionsTests
         Assert.IsType<ArgumentNullException>(result);
     }
 
+    [Fact]
+    public void AppendLine_WhenTextIsNull_ShouldThrow()
+    {
+        // arrange
+        var textBox = new TextBox();
+        string text = null!;
+        
+        // act
+        var result = Record.Exception(() => textBox.AppendLine(text));
+        
+        // assert
+        Assert.IsType<ArgumentNullException>(result);
+    }
+
     #endregion
 }
