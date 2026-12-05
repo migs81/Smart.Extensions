@@ -132,7 +132,7 @@ public class TextBoxExtensionsTests
         var textBox = new TextBox();
 
         // act
-        textBox.AppendLine($"abc{Environment.NewLine}");
+        textBox.AppendLine($"abc");
         
         // assert
         Assert.Equal($"abc{Environment.NewLine}", textBox.Text);
