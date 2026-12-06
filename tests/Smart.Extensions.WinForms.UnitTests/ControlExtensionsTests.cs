@@ -129,7 +129,7 @@ public class ControlExtensionsTests
         control.SetVisible(visible);
 
         // assert
-        Assert.Equal(visible, control.Enabled);
+        Assert.Equal(visible, control.Visible);
     }
     
     [Fact]
