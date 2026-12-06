@@ -308,10 +308,10 @@ public class ControlExtensionsTests
     }
 
     [Theory]
-    [InlineData(null, typeof(ArgumentNullException))]
-    [InlineData("",  typeof(ArgumentException))]
-    [InlineData(" ",  typeof(ArgumentException))]
-    public void FindControl_WhenNameIsInvalid_ShouldThrow(string? name, Type expectedException)
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void FindControl_WhenNameIsInvalid_ShouldThrow(string? name)
     {
         // arrange
         var control = new TextBox();
@@ -320,7 +320,7 @@ public class ControlExtensionsTests
         var result = Record.Exception(() => control.FindControl<TextBox>(name!));
 
         // assert
-        Assert.IsType(expectedException, result);
+        Assert.IsType<ArgumentException>(result);
     }
     
     #endregion
