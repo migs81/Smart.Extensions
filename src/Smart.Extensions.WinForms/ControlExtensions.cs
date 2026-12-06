@@ -87,8 +87,8 @@ public static class ControlExtensions
 
         foreach (Control child in control.Controls)
         {
-            if (child is TControl typedControl && child.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-                return typedControl;
+            if (child is TControl tControl && child.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+                return tControl;
 
             var result = child.FindControl<TControl>(name);
 
