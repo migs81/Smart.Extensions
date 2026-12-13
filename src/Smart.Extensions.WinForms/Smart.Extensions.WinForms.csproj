@@ -7,6 +7,17 @@
         <EnableWindowsTargeting>true</EnableWindowsTargeting>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+
+        <PackageId>Smart.Extensions.WinForms</PackageId>
+        <Version>1.0.0</Version>
+        <Authors>Migs81</Authors>
+        <Description>A collection of simple extension methods for WinForm controls designed to simplify everyday programming tasks.</Description>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/migs81/Smart.Extensions.WinForms</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/migs81/Smart.Extensions.WinForms</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>csharp;extensions;library</PackageTags>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
 
 </Project>
