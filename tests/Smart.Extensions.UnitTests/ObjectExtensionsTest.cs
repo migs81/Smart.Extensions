@@ -87,11 +87,14 @@ public class ObjectExtensionsTest
     public void ReplaceIf_NullValue_ShouldThrowException()
     {
         // arrange
-        string source = null;
-        const string value = "new";
+        var source = "old";
+        string value = null!;
+        
+        // act
+        var result =  Record.Exception(() => source.ReplaceIf(_ => source.Length == 3, value));
         
         // assert
-        Assert.Throws<NullReferenceException>(() => source.ReplaceIf(_ => source.Length == 3, "new"));
+        Assert.IsType<ArgumentNullException>(result);
     }
     
     [Fact]
