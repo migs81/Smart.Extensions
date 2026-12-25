@@ -37,7 +37,8 @@ namespace Smart.Extensions
         public static T ReplaceIf<T>(this T obj, Expression<Func<T, bool>> expression, T newValue)
         {
             _ = expression ?? throw new ArgumentNullException(nameof(expression));
-
+            _ = newValue ?? throw new ArgumentNullException(nameof(newValue));
+            
             return expression.Compile().Invoke(obj) ? newValue : obj;
         }
 
