@@ -136,10 +136,12 @@ public class ObjectExtensionsTest
     {
         // arrange
         string? source = null;
-        const string value = "new";
+        
+        // act
+        var result = Record.Exception(() => source.If(text => text.Length == 3, text => text.Trim()));
         
         // assert
-        Assert.Throws<NullReferenceException>(() => source.If(text=> text.Length == 3, text => text.Trim()));
+        Assert.IsType<NullReferenceException>(result);
     }
     
     [Fact]
@@ -150,7 +152,7 @@ public class ObjectExtensionsTest
         const string value = "new";
         
         // act
-        var result = source.If(text => text.Length == 3, text => text = value);
+        var result = source.If(text => text.Length == 3, text => value);
         
         // assert
         Assert.Equal(value, result);
@@ -164,7 +166,7 @@ public class ObjectExtensionsTest
         const string newValue = "new";
         
         // act
-        var result = oldValue.If(text => text.Length != 3, text => text = newValue);
+        var result = oldValue.If(text => text.Length != 3, text => newValue);
         
         // assert
         Assert.NotEqual(newValue, result);
