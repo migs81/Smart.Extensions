@@ -367,7 +367,7 @@ public class ByteExtensionsTests
         byte[] bytes = null!;
 
         // act
-        var result = Record.Exception(bytes.ToAsciiString);
+        var result = Record.Exception(bytes.ToBase64String);
 
         // assert
         Assert.IsType<ArgumentNullException>(result);
